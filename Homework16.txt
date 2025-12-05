@@ -1,0 +1,42 @@
+CREATE DATABASE HOMEWERKE
+GO
+USE HOMEWERKE
+GO
+
+CREATE TABLE Students (
+    student_id INT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    city VARCHAR(50),
+    grade INT
+);
+GO
+
+INSERT INTO Students VALUES
+(6, 'Maria Petrova', 'm.petrova@efxgfxgxgfxxample.com', 'Sofia',6),
+(7, 'Ivan Ivanov', 'ivan_ivanov@exaimple.com', 'Plovdiv',7),
+(8, 'Georgi Stoyanov', 'geo.stoyanov@excgample.com', 'Varna',8),
+(9, 'Petya Georgieva', 'p.georgieva@examjple.com', 'Sofia',6),
+(10, 'Hristo Kolev', 'kolev.h@exampguyule.com', 'Burgas',7);
+GO
+-- 16. Създай колона login във формат:
+--     m.petrova5
+--     (първа буква от името + „.“ + фамилия + клас)
+
+ALTER TABLE Students
+ADD login NVARCHAR(100);
+GO
+
+SELECT 
+    full_name,
+    LOWER(
+        LEFT(full_name, 1) + '.' +
+        SUBSTRING(
+            full_name,
+            CHARINDEX(' ', full_name) + 1,
+            LEN(full_name)
+        ) +
+        CAST(grade AS NVARCHAR)
+    ) AS login
+FROM Students;
+GO
